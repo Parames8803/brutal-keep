@@ -241,6 +241,7 @@
       images: [],
       drawings: [],
       reminder: null,
+      reminderRepeat: 'none',
     };
   }
 
@@ -349,7 +350,50 @@
       .replace(/'/g, '&#39;');
   }
 
-  function formatReminder(ts) {
+  const REPEAT_OPTIONS = [
+    { id: 'none', label: 'Does not repeat', short: '' },
+    { id: 'daily', label: 'Daily', short: 'Daily' },
+    { id: 'weekdays', label: 'Weekdays (Mon–Fri)', short: 'Weekdays' },
+    { id: 'weekly', label: 'Weekly', short: 'Weekly' },
+    { id: 'monthly', label: 'Monthly', short: 'Monthly' },
+    { id: 'yearly', label: 'Yearly', short: 'Yearly' },
+  ];
+
+  function getRepeatLabel(repeat) {
+    const found = REPEAT_OPTIONS.find((r) => r.id === repeat);
+    return found ? found.short : '';
+  }
+
+  function getNextReminderTime(ts, repeat) {
+    if (!ts || !repeat || repeat === 'none') return null;
+    const d = new Date(ts);
+    const now = Date.now();
+    let safety = 0;
+    while (d.getTime() <= now && safety < 500) {
+      safety++;
+      if (repeat === 'daily') {
+        d.setDate(d.getDate() + 1);
+      } else if (repeat === 'weekdays') {
+        d.setDate(d.getDate() + 1);
+        while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      } else if (repeat === 'weekly') {
+        d.setDate(d.getDate() + 7);
+      } else if (repeat === 'monthly') {
+        const origDay = new Date(ts).getDate();
+        d.setDate(1);
+        d.setMonth(d.getMonth() + 1);
+        const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        d.setDate(Math.min(origDay, lastDay));
+      } else if (repeat === 'yearly') {
+        d.setFullYear(d.getFullYear() + 1);
+      } else {
+        return null;
+      }
+    }
+    return d.getTime();
+  }
+
+  function formatReminder(ts, repeat) {
     if (!ts) return '';
     const d = new Date(ts);
     const now = new Date();
@@ -358,9 +402,12 @@
     tmr.setDate(now.getDate() + 1);
     const isTomorrow = d.toDateString() === tmr.toDateString();
     const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    if (isToday) return `Today, ${time}`;
-    if (isTomorrow) return `Tomorrow, ${time}`;
-    return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + `, ${time}`;
+    let base = isToday
+      ? `Today, ${time}`
+      : (isTomorrow ? `Tomorrow, ${time}` : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + `, ${time}`);
+    const rLbl = getRepeatLabel(repeat);
+    if (rLbl) base += ` · ${rLbl}`;
+    return base;
   }
 
   function formatShortTime(ts) {
@@ -406,18 +453,22 @@
   }
 
   function showReminderToast(note) {
+    const isRecurring = note.reminderRepeat && note.reminderRepeat !== 'none';
+    const isList = note.type === 'list' && Array.isArray(note.items) && note.items.length > 0;
+    const rLbl = getRepeatLabel(note.reminderRepeat);
     const el = document.createElement('div');
     el.className = 'toast reminder-toast';
     el.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;">⏰ REMINDER DUE</span>
+        <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;">${isRecurring ? `🔁 ${escapeHtml(rLbl.toUpperCase())} REMINDER` : '⏰ REMINDER DUE'}</span>
         <button class="icon-btn" type="button" style="width:22px;height:22px;color:#111;" aria-label="Dismiss">✕</button>
       </div>
       <div style="font-size:14px;font-weight:800;">${escapeHtml(note.title || 'Untitled note')}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="brutal-btn" data-act="snooze10" style="padding:4px 8px;font-size:11px;">+10 min</button>
         <button class="brutal-btn" data-act="snooze60" style="padding:4px 8px;font-size:11px;">+1 hr</button>
-        <button class="brutal-btn brutal-btn-lime" data-act="done" style="padding:4px 8px;font-size:11px;">Done</button>
+        <button class="brutal-btn brutal-btn-lime" data-act="done" style="padding:4px 8px;font-size:11px;">${isRecurring ? 'Next' : 'Done'}</button>
+        ${isRecurring && isList ? '<button class="brutal-btn brutal-btn-primary" data-act="done-reset" style="padding:4px 8px;font-size:11px;">Next &amp; Reset</button>' : ''}
       </div>
     `;
     el.querySelector('[aria-label="Dismiss"]').addEventListener('click', () => el.remove());
@@ -434,11 +485,30 @@
       showToast('Snoozed for 1 hour');
     });
     el.querySelector('[data-act="done"]').addEventListener('click', () => {
-      note.reminder = null;
-      note.reminderNotified = false;
-      saveState(); renderAll(); el.remove();
-      showToast('Reminder cleared');
+      if (isRecurring) {
+        note.reminder = getNextReminderTime(note.reminder, note.reminderRepeat);
+        note.reminderNotified = false;
+        saveState(); renderAll(); el.remove();
+        showToast(`Next reminder: ${formatReminder(note.reminder, note.reminderRepeat)}`);
+      } else {
+        note.reminder = null;
+        note.reminderRepeat = 'none';
+        note.reminderNotified = false;
+        saveState(); renderAll(); el.remove();
+        showToast('Reminder cleared');
+      }
     });
+    const resetBtn = el.querySelector('[data-act="done-reset"]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        note.items.forEach((it) => { it.done = false; });
+        note.reminder = getNextReminderTime(note.reminder, note.reminderRepeat);
+        note.reminderNotified = false;
+        note.updatedAt = Date.now();
+        saveState(); renderAll(); el.remove();
+        showToast(`Checklist reset · Next: ${formatReminder(note.reminder, note.reminderRepeat)}`);
+      });
+    }
     els.toastContainer.appendChild(el);
   }
 
@@ -564,9 +634,13 @@
     setTimeout(() => input.focus(), 20);
   }
 
-  function openReminderPopover(anchorEl, currentTs, onSet) {
+  function openReminderPopover(anchorEl, currentTs, currentRepeat, onSet) {
+    if (typeof currentRepeat === 'function') {
+      onSet = currentRepeat;
+      currentRepeat = 'none';
+    }
     const wrap = document.createElement('div');
-    wrap.style.minWidth = '240px';
+    wrap.style.minWidth = '248px';
     wrap.innerHTML = '<p class="popover-title">Remind me</p>';
 
     const now = new Date();
@@ -582,6 +656,22 @@
     nextWeek.setDate(now.getDate() + 7);
     nextWeek.setHours(9, 0, 0, 0);
 
+    const repeatLabel = document.createElement('p');
+    repeatLabel.className = 'popover-title';
+    repeatLabel.style.marginTop = '8px';
+    repeatLabel.textContent = 'Repeat';
+
+    const repeatSelect = document.createElement('select');
+    repeatSelect.className = 'brutal-input';
+    repeatSelect.setAttribute('aria-label', 'Repeat frequency');
+    REPEAT_OPTIONS.forEach((opt) => {
+      const o = document.createElement('option');
+      o.value = opt.id;
+      o.textContent = opt.label;
+      if ((currentRepeat || 'none') === opt.id) o.selected = true;
+      repeatSelect.appendChild(o);
+    });
+
     const presets = [
       { label: 'Later today', ts: laterToday.getTime() },
       { label: 'Tomorrow, 9:00 AM', ts: tomorrow.getTime() },
@@ -595,7 +685,7 @@
       btn.textContent = p.label;
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        onSet(p.ts);
+        onSet(p.ts, repeatSelect.value);
         closePopovers();
       });
       wrap.appendChild(btn);
@@ -618,6 +708,9 @@
     dtInput.value = localIso;
     wrap.appendChild(dtInput);
 
+    wrap.appendChild(repeatLabel);
+    wrap.appendChild(repeatSelect);
+
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:6px;margin-top:8px;justify-content:space-between;';
     if (currentTs) {
@@ -628,7 +721,7 @@
       clearBtn.textContent = 'Remove';
       clearBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        onSet(null);
+        onSet(null, 'none');
         closePopovers();
       });
       row.appendChild(clearBtn);
@@ -641,7 +734,7 @@
     saveBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (dtInput.value) {
-        onSet(new Date(dtInput.value).getTime());
+        onSet(new Date(dtInput.value).getTime(), repeatSelect.value);
         closePopovers();
       }
     });
@@ -1172,9 +1265,10 @@
 
       if (note.reminder) {
         const overdue = note.reminder < Date.now();
+        const isRec = note.reminderRepeat && note.reminderRepeat !== 'none';
         const rChip = document.createElement('span');
         rChip.className = 'note-meta-chip ' + (overdue ? 'reminder-overdue' : 'reminder-soon');
-        rChip.innerHTML = `⏰ ${escapeHtml(formatReminder(note.reminder))}`;
+        rChip.innerHTML = `${isRec ? '🔁' : '⏰'} ${escapeHtml(formatReminder(note.reminder, note.reminderRepeat))}`;
         if (!note.trashed) {
           const rm = document.createElement('button');
           rm.type = 'button';
@@ -1184,6 +1278,7 @@
           rm.addEventListener('click', (e) => {
             e.stopPropagation();
             note.reminder = null;
+            note.reminderRepeat = 'none';
             note.reminderNotified = false;
             saveState();
             renderAll();
@@ -1236,8 +1331,9 @@
         </div>
       `;
       tb.querySelector('[data-act="remind"]').addEventListener('click', (e) => {
-        openReminderPopover(e.currentTarget, note.reminder, (ts) => {
+        openReminderPopover(e.currentTarget, note.reminder, note.reminderRepeat || 'none', (ts, repeat) => {
           note.reminder = ts;
+          note.reminderRepeat = ts ? (repeat || 'none') : 'none';
           note.reminderNotified = false;
           saveState();
           renderAll();
@@ -1501,15 +1597,17 @@
     container.innerHTML = '';
     if (obj.reminder) {
       const overdue = obj.reminder < Date.now();
+      const isRec = obj.reminderRepeat && obj.reminderRepeat !== 'none';
       const chip = document.createElement('span');
       chip.className = 'note-meta-chip ' + (overdue ? 'reminder-overdue' : 'reminder-soon');
-      chip.textContent = `⏰ ${formatReminder(obj.reminder)}`;
+      chip.textContent = `${isRec ? '🔁' : '⏰'} ${formatReminder(obj.reminder, obj.reminderRepeat)}`;
       const rm = document.createElement('button');
       rm.type = 'button';
       rm.className = 'chip-remove';
       rm.textContent = '×';
       rm.addEventListener('click', () => {
         obj.reminder = null;
+        obj.reminderRepeat = 'none';
         onRefresh();
       });
       chip.appendChild(rm);
@@ -1994,8 +2092,9 @@
   });
   $('composer-remind-btn').addEventListener('click', (e) => {
     e.stopPropagation();
-    openReminderPopover(e.currentTarget, composerDraft.reminder, (ts) => {
+    openReminderPopover(e.currentTarget, composerDraft.reminder, composerDraft.reminderRepeat || 'none', (ts, repeat) => {
       composerDraft.reminder = ts;
+      composerDraft.reminderRepeat = ts ? (repeat || 'none') : 'none';
       renderComposer();
     });
   });
@@ -2077,8 +2176,9 @@
     e.stopPropagation();
     const note = getNoteById(editingNoteId);
     if (!note) return;
-    openReminderPopover(e.currentTarget, note.reminder, (ts) => {
+    openReminderPopover(e.currentTarget, note.reminder, note.reminderRepeat || 'none', (ts, repeat) => {
       note.reminder = ts;
+      note.reminderRepeat = ts ? (repeat || 'none') : 'none';
       note.reminderNotified = false;
       saveState();
       renderEditorModal();

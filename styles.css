@@ -1652,6 +1652,10 @@ html, body {
   }
 }
 
+.mobile-bottom-bar {
+  display: none;
+}
+
 @media (max-width: 768px) {
   :root {
     --header-h: 60px;
@@ -1674,7 +1678,62 @@ html, body {
     display: none;
   }
   .main-content {
-    padding: 14px 12px max(88px, calc(64px + env(safe-area-inset-bottom)));
+    padding: 14px 12px max(100px, calc(88px + env(safe-area-inset-bottom)));
+  }
+  /* Hide top collapsed composer on mobile; capture lives in the bottom dock */
+  .composer-collapsed {
+    display: none;
+  }
+  .composer-wrap {
+    margin: 0;
+  }
+  .composer-expanded {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 80;
+    max-height: 86dvh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-xl);
+    animation: modalPop 140ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  }
+  /* Fixed bottom thumb-friendly capture dock */
+  .mobile-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 42;
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+    padding: 8px 10px 8px 12px;
+  }
+  body.composer-open .mobile-bottom-bar,
+  body.hide-mobile-create .mobile-bottom-bar,
+  body.has-selection .mobile-bottom-bar {
+    display: none;
+  }
+  .mobile-bottom-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .mobile-bottom-actions .icon-btn {
+    width: 40px;
+    height: 40px;
+    color: var(--ink);
+  }
+  .mobile-fab-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    box-shadow: 3px 3px 0px var(--shadow-color);
   }
   .topbar {
     padding: 0 10px;
@@ -1758,7 +1817,7 @@ html, body {
   .toast-container {
     left: 12px;
     right: 12px;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: max(84px, calc(74px + env(safe-area-inset-bottom)));
     max-width: none;
   }
 }

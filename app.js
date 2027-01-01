@@ -4,38 +4,38 @@
   const STORAGE_KEY = 'brutal_keep_state_v1';
 
   const COLORS = [
-    { id: 'white', name: 'White', hex: '#ffffff' },
-    { id: 'yellow', name: 'Canary', hex: '#ffe600' },
-    { id: 'cyan', name: 'Cyan', hex: '#2fe5d9' },
-    { id: 'lime', name: 'Lime', hex: '#c8f93b' },
-    { id: 'pink', name: 'Pink', hex: '#ff99c8' },
-    { id: 'lavender', name: 'Lavender', hex: '#d8c7ff' },
-    { id: 'peach', name: 'Peach', hex: '#ffcab0' },
-    { id: 'sky', name: 'Sky', hex: '#90e0ff' },
-    { id: 'mint', name: 'Mint', hex: '#a7f3d0' },
-    { id: 'coral', name: 'Coral', hex: '#ff8a65' },
-    { id: 'violet', name: 'Violet', hex: '#b794f6' },
-    { id: 'sand', name: 'Sand', hex: '#fef3c7' },
+    { id: 'white', name: 'Frost', hex: '#f8fbff' },
+    { id: 'sand', name: 'Ice', hex: '#eff6ff' },
+    { id: 'sky', name: 'Mist', hex: '#dbeafe' },
+    { id: 'cyan', name: 'Glacier', hex: '#bfdbfe' },
+    { id: 'mint', name: 'Breeze', hex: '#a5c8ff' },
+    { id: 'yellow', name: 'Azure', hex: '#93c5fd' },
+    { id: 'lime', name: 'Cornflower', hex: '#7bb4ff' },
+    { id: 'lavender', name: 'Periwinkle', hex: '#60a5fa' },
+    { id: 'peach', name: 'Cerulean', hex: '#3b82f6' },
+    { id: 'pink', name: 'Cobalt', hex: '#2563eb' },
+    { id: 'coral', name: 'Sapphire', hex: '#1d4ed8' },
+    { id: 'violet', name: 'Midnight', hex: '#1e3a8a' },
   ];
 
-  const DRAW_COLORS = ['#111111', '#ff4d94', '#2fe5d9', '#ffe600', '#9b6bff', '#ff7043', '#22c55e', '#3b82f6'];
+  const DRAW_COLORS = ['#0a1f44', '#1e3a8a', '#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#bfdbfe'];
 
-  // Sample SVG doodle encoded cleanly as data URI
+  // Sample SVG doodle encoded cleanly as data URI (monochromatic blue edition)
   function makeSampleDoodle() {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
-      <rect width="420" height="200" fill="#fffdf4"/>
-      <path d="M0 40H420M0 80H420M0 120H420M0 160H420M40 0V200M80 0V200M120 0V200M160 0V200M200 0V200M240 0V200M280 0V200M320 0V200M360 0V200" stroke="#111" stroke-opacity="0.08" stroke-width="1"/>
-      <rect x="28" y="34" width="120" height="106" rx="10" fill="#2fe5d9" stroke="#111" stroke-width="4"/>
-      <rect x="24" y="30" width="120" height="106" rx="10" fill="#ffe600" stroke="#111" stroke-width="4"/>
-      <rect x="24" y="30" width="120" height="24" rx="8" fill="#ff4d94" stroke="#111" stroke-width="4"/>
-      <circle cx="52" cy="88" r="10" fill="#111"/>
-      <circle cx="116" cy="88" r="10" fill="#111"/>
-      <path d="M58 110 Q84 128 110 110" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
-      <path d="M172 86 L218 86 M206 72 L222 86 L206 100" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="246" y="42" width="144" height="86" rx="12" fill="#c8f93b" stroke="#111" stroke-width="4"/>
-      <text x="318" y="80" font-family="system-ui,sans-serif" font-size="20" font-weight="900" text-anchor="middle" fill="#111">SHIP</text>
-      <text x="318" y="106" font-family="system-ui,sans-serif" font-size="20" font-weight="900" text-anchor="middle" fill="#111">BOLD!</text>
-      <path d="M268 158 Q318 142 368 158" fill="none" stroke="#9b6bff" stroke-width="6" stroke-linecap="round"/>
+      <rect width="420" height="200" fill="#eff6ff"/>
+      <path d="M0 40H420M0 80H420M0 120H420M0 160H420M40 0V200M80 0V200M120 0V200M160 0V200M200 0V200M240 0V200M280 0V200M320 0V200M360 0V200" stroke="#0a1f44" stroke-opacity="0.09" stroke-width="1"/>
+      <rect x="28" y="34" width="120" height="106" rx="10" fill="#60a5fa" stroke="#0a1f44" stroke-width="4"/>
+      <rect x="24" y="30" width="120" height="106" rx="10" fill="#bfdbfe" stroke="#0a1f44" stroke-width="4"/>
+      <rect x="24" y="30" width="120" height="24" rx="8" fill="#1d4ed8" stroke="#0a1f44" stroke-width="4"/>
+      <circle cx="52" cy="88" r="10" fill="#0a1f44"/>
+      <circle cx="116" cy="88" r="10" fill="#0a1f44"/>
+      <path d="M58 110 Q84 128 110 110" fill="none" stroke="#0a1f44" stroke-width="5" stroke-linecap="round"/>
+      <path d="M172 86 L218 86 M206 72 L222 86 L206 100" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="246" y="42" width="144" height="86" rx="12" fill="#2563eb" stroke="#0a1f44" stroke-width="4"/>
+      <text x="318" y="80" font-family="system-ui,sans-serif" font-size="20" font-weight="900" text-anchor="middle" fill="#ffffff">SHIP</text>
+      <text x="318" y="106" font-family="system-ui,sans-serif" font-size="20" font-weight="900" text-anchor="middle" fill="#dbeafe">BOLD!</text>
+      <path d="M268 158 Q318 142 368 158" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
     </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
@@ -199,7 +199,7 @@
   let confirmCallback = null;
 
   // Drawing canvas state
-  let drawColor = '#111111';
+  let drawColor = '#0a1f44';
   let drawSize = 5;
   let drawEraser = false;
   let drawStrokes = [];
@@ -1069,8 +1069,16 @@
     els.pinnedGrid.innerHTML = '';
     els.othersGrid.innerHTML = '';
 
-    pinned.forEach((n) => els.pinnedGrid.appendChild(createNoteCard(n)));
-    others.forEach((n) => els.othersGrid.appendChild(createNoteCard(n)));
+    pinned.forEach((n, idx) => {
+      const card = createNoteCard(n);
+      card.style.setProperty('--i', Math.min(idx, 10));
+      els.pinnedGrid.appendChild(card);
+    });
+    others.forEach((n, idx) => {
+      const card = createNoteCard(n);
+      card.style.setProperty('--i', Math.min(pinned.length + idx, 14));
+      els.othersGrid.appendChild(card);
+    });
 
     els.pinnedSection.classList.toggle('hidden', pinned.length === 0);
     els.othersLabel.classList.toggle('hidden', pinned.length === 0 || others.length === 0);
@@ -1472,8 +1480,8 @@
     els.composerExpanded.className = `composer-expanded note-color-${composerDraft.color}`;
     els.composerTitle.value = composerDraft.title;
     els.composerBody.value = composerDraft.body;
-    els.composerPinBtn.style.background = composerDraft.pinned ? '#111111' : '';
-    els.composerPinBtn.style.color = composerDraft.pinned ? '#ffe600' : '';
+    els.composerPinBtn.style.background = composerDraft.pinned ? '#0a1f44' : '';
+    els.composerPinBtn.style.color = composerDraft.pinned ? '#93c5fd' : '';
 
     if (composerDraft.type === 'list') {
       els.composerBody.classList.add('hidden');
@@ -1687,8 +1695,8 @@
     els.editorBody.readOnly = note.trashed;
 
     els.editorPinBtn.classList.toggle('hidden', note.trashed);
-    els.editorPinBtn.style.background = note.pinned ? '#111111' : '';
-    els.editorPinBtn.style.color = note.pinned ? '#ffe600' : '';
+    els.editorPinBtn.style.background = note.pinned ? '#0a1f44' : '';
+    els.editorPinBtn.style.color = note.pinned ? '#93c5fd' : '';
 
     els.editorToolbarIcons.classList.toggle('hidden', note.trashed);
     els.editorRestoreBtn.classList.toggle('hidden', !note.trashed);
@@ -2532,6 +2540,33 @@
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
+  }
+
+  // Global tactile click ripple effect (blue monochromatic edition)
+  document.addEventListener('pointerdown', (e) => {
+    const target = e.target.closest('.brutal-btn, .icon-btn, .nav-item, .filter-chip, .note-icon-btn');
+    if (!target) return;
+    target.classList.add('ripple-host');
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height, 24);
+    const ripple = document.createElement('span');
+    ripple.className = 'brutal-ripple';
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+    target.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 560);
+  });
+
+  // Cinematic boot loader curtain exit
+  const loader = $('app-loader');
+  if (loader) {
+    const hideLoader = () => {
+      loader.classList.add('is-leaving');
+      setTimeout(() => loader.remove(), 750);
+    };
+    setTimeout(hideLoader, 760);
   }
 
   setInterval(checkReminders, 15000);

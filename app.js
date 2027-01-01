@@ -2414,6 +2414,22 @@
   }
   applyTheme();
   applyViewMode();
+
+  // Handle PWA shortcut query params
+  const params = new URLSearchParams(window.location.search);
+  const shortcutView = params.get('view');
+  const shortcutAction = params.get('action');
+  if (shortcutView === 'reminders') activeNav = 'reminders';
   renderAll();
+  if (shortcutAction === 'new') openComposer('text');
+  else if (shortcutAction === 'list') openComposer('list');
+
+  // Register offline-first service worker (HTTPS or localhost)
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
   setInterval(checkReminders, 15000);
 })();

@@ -452,6 +452,9 @@
     }, duration);
   }
 
+  const ICON_ALARM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>';
+  const ICON_REPEAT = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
+
   function showReminderToast(note) {
     const isRecurring = note.reminderRepeat && note.reminderRepeat !== 'none';
     const isList = note.type === 'list' && Array.isArray(note.items) && note.items.length > 0;
@@ -460,7 +463,7 @@
     el.className = 'toast reminder-toast';
     el.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;">${isRecurring ? `🔁 ${escapeHtml(rLbl.toUpperCase())} REMINDER` : '⏰ REMINDER DUE'}</span>
+        <span style="display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;">${isRecurring ? `${ICON_REPEAT} ${escapeHtml(rLbl.toUpperCase())} REMINDER` : `${ICON_ALARM} REMINDER DUE`}</span>
         <button class="icon-btn" type="button" style="width:22px;height:22px;color:#111;" aria-label="Dismiss">✕</button>
       </div>
       <div style="font-size:14px;font-weight:800;">${escapeHtml(note.title || 'Untitled note')}</div>
@@ -1268,7 +1271,7 @@
         const isRec = note.reminderRepeat && note.reminderRepeat !== 'none';
         const rChip = document.createElement('span');
         rChip.className = 'note-meta-chip ' + (overdue ? 'reminder-overdue' : 'reminder-soon');
-        rChip.innerHTML = `${isRec ? '🔁' : '⏰'} ${escapeHtml(formatReminder(note.reminder, note.reminderRepeat))}`;
+        rChip.innerHTML = `${isRec ? ICON_REPEAT : ICON_ALARM}<span>${escapeHtml(formatReminder(note.reminder, note.reminderRepeat))}</span>`;
         if (!note.trashed) {
           const rm = document.createElement('button');
           rm.type = 'button';
@@ -1600,7 +1603,7 @@
       const isRec = obj.reminderRepeat && obj.reminderRepeat !== 'none';
       const chip = document.createElement('span');
       chip.className = 'note-meta-chip ' + (overdue ? 'reminder-overdue' : 'reminder-soon');
-      chip.textContent = `${isRec ? '🔁' : '⏰'} ${formatReminder(obj.reminder, obj.reminderRepeat)}`;
+      chip.innerHTML = `${isRec ? ICON_REPEAT : ICON_ALARM}<span>${escapeHtml(formatReminder(obj.reminder, obj.reminderRepeat))}</span>`;
       const rm = document.createElement('button');
       rm.type = 'button';
       rm.className = 'chip-remove';

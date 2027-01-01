@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
   "framework": null,
-  "buildCommand": "mkdir -p public && cp index.html styles.css app.js public/",
+  "buildCommand": "mkdir -p public && cp index.html styles.css app.js manifest.json sw.js icon.svg icon-192.png icon-512.png public/",
   "outputDirectory": "public"
 }

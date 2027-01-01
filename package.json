@@ -1,0 +1,12 @@
+{
+  "name": "brutal-keep",
+  "version": "1.0.0",
+  "description": "Lightweight Neo-Brutalist Google Keep clone with all core features",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

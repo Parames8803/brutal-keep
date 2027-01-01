@@ -1633,29 +1633,59 @@ html.dark .note-card.note-color-white {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE (MOBILE-FIRST POLISH) ===== */
+html, body {
+  overflow-x: hidden;
+}
+
+.popover {
+  max-width: calc(100vw - 20px);
+}
+
+@media (max-width: 900px) {
+  .notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
 @media (max-width: 768px) {
+  :root {
+    --header-h: 60px;
+  }
   .sidebar {
     position: fixed;
     top: var(--header-h);
     left: 0;
     z-index: 50;
+    height: calc(100dvh - var(--header-h));
     transform: translateX(-100%);
-    box-shadow: 6px 0 0 rgba(17, 17, 17, 0.2);
+    box-shadow: 6px 0 0 rgba(17, 17, 17, 0.25);
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
   }
   .sidebar.mobile-open {
     transform: translateX(0);
-    width: var(--sidebar-w);
+    width: min(272px, 84vw);
   }
   .brand-tag, .kbd-hint {
     display: none;
   }
   .main-content {
-    padding: 16px 14px 80px;
+    padding: 14px 12px max(88px, calc(64px + env(safe-area-inset-bottom)));
   }
   .topbar {
     padding: 0 10px;
-    gap: 8px;
+    gap: 7px;
+  }
+  .topbar-left {
+    gap: 7px;
+  }
+  .topbar-right {
+    gap: 5px;
+  }
+  .icon-btn.bordered {
+    width: 36px;
+    height: 36px;
   }
   .brand-title {
     font-size: 15px;
@@ -1664,4 +1694,143 @@ html.dark .note-card.note-color-white {
     width: 34px;
     height: 34px;
   }
+  .search-box {
+    height: 40px;
+    padding: 0 8px 0 11px;
+  }
+  /* Always show card actions & pin on mobile/narrow viewports */
+  .note-card-toolbar,
+  .note-card-pin {
+    opacity: 1;
+  }
+  .note-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .note-select-badge {
+    opacity: 0;
+  }
+  .has-selection .note-select-badge,
+  .note-card.selected .note-select-badge {
+    opacity: 1;
+  }
+  /* Bulk selection bar scrolls horizontally cleanly */
+  .bulk-bar {
+    padding: 0 10px;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bulk-count {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .bulk-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .bulk-right .brutal-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  /* Modals feel like crisp native bottom sheets on narrow screens */
+  .modal-overlay {
+    padding: 10px;
+    align-items: flex-end;
+  }
+  .modal-window {
+    max-height: 92dvh;
+    width: 100%;
+    border-radius: 16px;
+  }
+  .modal-scroll-body {
+    padding: 14px 14px 10px;
+  }
+  .modal-footer {
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+  }
+  .draw-canvas-wrap {
+    aspect-ratio: 4 / 3;
+  }
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    max-width: none;
+  }
 }
+
+@media (max-width: 600px) {
+  .brand-text {
+    display: none;
+  }
+  .notes-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .composer-wrap {
+    margin-bottom: 18px;
+  }
+  .composer-collapsed {
+    padding: 6px 8px 6px 14px;
+    gap: 2px;
+  }
+  .composer-placeholder {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .composer-toolbar {
+    padding: 6px 10px 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .composer-toolbar > div:last-child {
+    justify-content: flex-end;
+  }
+  /* Prevent iOS auto-zoom on input focus */
+  .search-input,
+  .note-input-title,
+  .note-input-body,
+  .checklist-text-input,
+  .brutal-input {
+    font-size: 16px;
+  }
+  .filter-bar {
+    padding: 10px 12px;
+  }
+  .filter-row {
+    gap: 6px;
+  }
+  .filter-heading {
+    min-width: 48px;
+  }
+  .trash-banner {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .drawing-controls {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .draw-colors {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 390px) {
+  .topbar {
+    gap: 4px;
+    padding: 0 7px;
+  }
+  .icon-btn.bordered {
+    width: 33px;
+    height: 33px;
+  }
+  #filter-toggle-btn {
+    display: none;
+  }
+}
+

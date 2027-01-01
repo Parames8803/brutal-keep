@@ -1,4 +1,4 @@
-const CACHE_NAME = 'brutal-keep-v2';
+const CACHE_NAME = 'brutal-keep-v3';
 const ASSETS = [
   './',
   './index.html',

@@ -344,6 +344,7 @@ html.dark .icon-btn.bordered:hover {
 
 .search-wrap {
   flex: 1;
+  min-width: 0;
   max-width: 580px;
   margin: 0 auto;
   position: relative;
@@ -353,6 +354,8 @@ html.dark .icon-btn.bordered:hover {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
   background: var(--surface-alt);
   border: 2.5px solid var(--border);
   border-radius: var(--radius-pill);
@@ -1820,17 +1823,23 @@ html, body {
   }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 440px) {
   .topbar {
-    gap: 4px;
-    padding: 0 7px;
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .brand-mark {
+    display: none;
   }
   .icon-btn.bordered {
-    width: 33px;
-    height: 33px;
+    width: 34px;
+    height: 34px;
   }
   #filter-toggle-btn {
     display: none;
+  }
+  .search-box svg {
+    flex-shrink: 0;
   }
 }
 

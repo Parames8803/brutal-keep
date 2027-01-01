@@ -949,6 +949,7 @@
     // Composer visibility
     const showComposer = activeNav === 'notes' || activeNav === 'reminders' || activeNav.startsWith('label:');
     els.composerSection.classList.toggle('hidden', !showComposer || activeNav === 'trash');
+    document.body.classList.toggle('hide-mobile-create', !showComposer || activeNav === 'trash');
     els.trashBanner.classList.toggle('hidden', activeNav !== 'trash');
 
     // View header
@@ -1304,6 +1305,11 @@
     }
     els.composerCollapsed.classList.add('hidden');
     els.composerExpanded.classList.remove('hidden');
+    document.body.classList.add('composer-open');
+    if (window.innerWidth <= 768) {
+      const cb = $('composer-backdrop');
+      if (cb) cb.classList.remove('hidden');
+    }
     renderComposer();
     setTimeout(() => {
       if (composerDraft.type === 'list') {
@@ -1356,6 +1362,9 @@
     els.composerBody.value = '';
     els.composerExpanded.classList.add('hidden');
     els.composerCollapsed.classList.remove('hidden');
+    document.body.classList.remove('composer-open');
+    const cb = $('composer-backdrop');
+    if (cb) cb.classList.add('hidden');
     closePopovers();
     renderAll();
   }
@@ -2380,6 +2389,24 @@
     });
     if (changed) saveState();
   }
+
+  // Mobile bottom quick-capture bar
+  const mobNoteBtn = $('mob-note-btn');
+  const mobListBtn = $('mob-list-btn');
+  const mobDrawBtn = $('mob-draw-btn');
+  const mobImageBtn = $('mob-image-btn');
+  const composerBackdrop = $('composer-backdrop');
+  if (mobNoteBtn) mobNoteBtn.addEventListener('click', () => openComposer('text'));
+  if (mobListBtn) mobListBtn.addEventListener('click', () => openComposer('list'));
+  if (mobDrawBtn) mobDrawBtn.addEventListener('click', () => {
+    openComposer('text');
+    openDrawModal('composer');
+  });
+  if (mobImageBtn) mobImageBtn.addEventListener('click', () => {
+    imageTarget = 'composer';
+    els.imageFileInput.click();
+  });
+  if (composerBackdrop) composerBackdrop.addEventListener('click', () => closeComposer(true));
 
   // ===== INIT =====
   if (state.sidebarCollapsed && window.innerWidth > 768) {

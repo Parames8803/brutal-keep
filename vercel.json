@@ -1,5 +1,6 @@
 {
-  "version": 2,
-  "name": "brutal-keep",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "framework": null,
+  "buildCommand": "mkdir -p public && cp index.html styles.css app.js public/",
+  "outputDirectory": "public"
 }

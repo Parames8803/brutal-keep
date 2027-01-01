@@ -246,6 +246,28 @@
     </main>
   </div>
 
+  <!-- MOBILE COMPOSER BACKDROP -->
+  <div id="composer-backdrop" class="mobile-backdrop hidden" style="z-index:75;"></div>
+
+  <!-- MOBILE BOTTOM CAPTURE BAR -->
+  <nav id="mobile-bottom-bar" class="mobile-bottom-bar" aria-label="Quick capture">
+    <div class="mobile-bottom-actions">
+      <button id="mob-list-btn" class="icon-btn" type="button" title="New checklist" aria-label="New checklist">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </button>
+      <button id="mob-draw-btn" class="icon-btn" type="button" title="New drawing" aria-label="New drawing">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+      </button>
+      <button id="mob-image-btn" class="icon-btn" type="button" title="New image note" aria-label="New image note">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      </button>
+    </div>
+    <button id="mob-note-btn" class="brutal-btn brutal-btn-primary brutal-btn-pill mobile-fab-btn" type="button" aria-label="Take a note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Take a note
+    </button>
+  </nav>
+
   <!-- HIDDEN FILE INPUTS -->
   <input id="image-file-input" type="file" accept="image/*" multiple class="hidden" />
   <input id="import-json-input" type="file" accept="application/json" class="hidden" />

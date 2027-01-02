@@ -1,4 +1,4 @@
-const CACHE_NAME = 'brutal-keep-v4';
+const CACHE_NAME = 'brutal-learn-v1';
 const ASSETS = [
   './',
   './index.html',
@@ -27,8 +27,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (req.url.includes('generativelanguage.googleapis.com')) return;
 
-  // Network-first for HTML navigations so Vercel updates roll out immediately
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -42,7 +42,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static app shell assets
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

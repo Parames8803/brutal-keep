@@ -1,14 +1,14 @@
 {
-  "name": "Brutal Keep — Bold Lightweight Notes",
-  "short_name": "Brutal Keep",
-  "description": "A lightweight Neo-Brutalist Google Keep clone with checklists, drawings, images, labels, reminders, colors, archive, trash, and instant search.",
+  "name": "Brutal Learn — Daily Tech Self-Learning",
+  "short_name": "Brutal Learn",
+  "description": "Self-learning tech task generator with rotating Gemini API keys, live Google Search grounding, step-by-step guides, and offline history.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f0f6ff",
   "theme_color": "#1d4ed8",
-  "categories": ["productivity", "utilities"],
+  "categories": ["education", "productivity"],
   "icons": [
     {
       "src": "icon.svg",
@@ -31,24 +31,17 @@
   ],
   "shortcuts": [
     {
-      "name": "New Note",
-      "short_name": "New Note",
-      "description": "Quickly capture a new note",
-      "url": "./?action=new",
+      "name": "Refresh Task",
+      "short_name": "New Task",
+      "description": "Generate a new tech learning task",
+      "url": "./?action=refresh",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "New Checklist",
-      "short_name": "Checklist",
-      "description": "Start a new checklist note",
-      "url": "./?action=list",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Reminders",
-      "short_name": "Reminders",
-      "description": "View upcoming note reminders",
-      "url": "./?view=reminders",
+      "name": "Saved Tasks",
+      "short_name": "Saved",
+      "description": "Open your bookmarked tasks",
+      "url": "./?view=saved",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ]

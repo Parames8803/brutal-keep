@@ -7,21 +7,21 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Brutal Keep" />
+  <meta name="apple-mobile-web-app-title" content="Brutal Learn" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Brutal Keep — Bold Lightweight Notes</title>
-  <meta name="description" content="A lightweight Neo-Brutalist Google Keep clone with checklists, drawings, images, labels, reminders, colors, archive, trash, and instant search." />
+  <title>Brutal Learn — Daily Tech Self-Learning</title>
+  <meta name="description" content="A lightweight Neo-Brutalist self-learning app powered by Gemini with rotating API keys and live Google Search grounding for up-to-date theoretical and practical tech tasks." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- CINEMATIC BOOT LOADER -->
   <div id="app-loader" class="app-loader" aria-hidden="true">
     <div class="loader-emblem">
-      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
     </div>
-    <div class="loader-title">Brutal Keep</div>
+    <div class="loader-title">Brutal Learn</div>
     <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
   </div>
 
@@ -31,62 +31,41 @@
       <button id="menu-toggle-btn" class="icon-btn bordered" type="button" title="Toggle menu" aria-label="Toggle sidebar menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
-      <div class="brand" id="brand-home" title="Go to Notes">
+      <div class="brand" id="brand-home" title="Go to Learn">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
         <div class="brand-text">
-          <span class="brand-title">Brutal Keep</span>
-          <span class="brand-tag">CAPTURE LOUD</span>
+          <span class="brand-title">Brutal Learn</span>
+          <span class="brand-tag">LEARN LIVE</span>
         </div>
       </div>
     </div>
 
     <div class="search-wrap" role="search">
       <div class="search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-        <input id="search-input" class="search-input" type="text" placeholder="Search notes, lists, labels..." autocomplete="off" aria-label="Search notes" />
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <input id="search-input" class="search-input" type="text" placeholder="Search tasks, domains, steps..." autocomplete="off" aria-label="Search tasks" />
         <button id="search-clear-btn" class="icon-btn hidden" type="button" title="Clear search" aria-label="Clear search" style="width:28px;height:28px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
         <span class="kbd-hint">/</span>
       </div>
     </div>
 
     <div class="topbar-right">
-      <button id="filter-toggle-btn" class="icon-btn bordered" type="button" title="Filter notes" aria-label="Toggle filters">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3"/></svg>
-      </button>
-      <button id="view-toggle-btn" class="icon-btn bordered" type="button" title="Switch to list view (G)" aria-label="Toggle grid or list view">
-        <svg id="view-toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
+      <button id="keys-open-btn" class="brutal-btn brutal-btn-cyan" type="button" title="Configure rotating Gemini API keys" aria-label="Configure Gemini API keys" style="padding:7px 11px;font-size:12px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        <span id="keys-status-pill" class="keys-pill-text">KEYS</span>
       </button>
       <button id="theme-toggle-btn" class="icon-btn bordered" type="button" title="Toggle dark/light theme (D)" aria-label="Toggle theme">
         <svg id="theme-toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
-      <div class="backup-menu-wrap">
-        <button id="backup-menu-btn" class="icon-btn bordered" type="button" title="Backup & options" aria-label="Backup and options">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>
-        </button>
-      </div>
+      <button id="backup-menu-btn" class="icon-btn bordered" type="button" title="Backup & options" aria-label="Backup and options">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>
+      </button>
     </div>
   </header>
-
-  <!-- BULK SELECTION BAR -->
-  <div id="bulk-bar" class="bulk-bar hidden" role="region" aria-label="Bulk actions">
-    <div class="bulk-left">
-      <button id="bulk-clear-btn" class="icon-btn bordered" type="button" title="Clear selection" aria-label="Clear selection">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <span id="bulk-count" class="bulk-count">0 selected</span>
-    </div>
-    <div class="bulk-right">
-      <button id="bulk-pin-btn" class="brutal-btn" type="button" title="Pin / Unpin selected">Pin</button>
-      <button id="bulk-color-btn" class="brutal-btn" type="button" title="Change color">Color</button>
-      <button id="bulk-label-btn" class="brutal-btn" type="button" title="Manage labels">Label</button>
-      <button id="bulk-archive-btn" class="brutal-btn brutal-btn-lime" type="button" title="Archive selected">Archive</button>
-      <button id="bulk-delete-btn" class="brutal-btn brutal-btn-pink" type="button" title="Delete selected">Delete</button>
-    </div>
-  </div>
 
   <!-- MOBILE BACKDROP -->
   <div id="mobile-backdrop" class="mobile-backdrop hidden"></div>
@@ -95,293 +74,210 @@
   <div class="app-shell">
     <!-- SIDEBAR -->
     <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation">
-      <button class="nav-item active" data-nav="notes" type="button">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg></span>
-        <span class="nav-label">Notes</span>
-        <span id="count-notes" class="nav-count">0</span>
+      <button class="nav-item active" data-nav="learn" type="button">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span class="nav-label">Learn Now</span>
       </button>
 
-      <button class="nav-item" data-nav="reminders" type="button">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
-        <span class="nav-label">Reminders</span>
-        <span id="count-reminders" class="nav-count">0</span>
+      <button class="nav-item" data-nav="history" type="button">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
+        <span class="nav-label">History</span>
+        <span id="count-history" class="nav-count">0</span>
+      </button>
+
+      <button class="nav-item" data-nav="saved" type="button">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="nav-label">Saved</span>
+        <span id="count-saved" class="nav-count">0</span>
+      </button>
+
+      <button class="nav-item" data-nav="completed" type="button">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <span class="nav-label">Completed</span>
+        <span id="count-completed" class="nav-count">0</span>
       </button>
 
       <div class="sidebar-divider"></div>
-      <div class="sidebar-section-title">Labels</div>
-      <div id="sidebar-labels"></div>
+      <div class="sidebar-section-title">Tech Domains</div>
+      <div id="sidebar-domains"></div>
 
-      <button id="edit-labels-btn" class="nav-item" type="button">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-        <span class="nav-label">Edit labels</span>
+      <button id="add-domain-btn" class="nav-item" type="button">
+        <span class="nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        <span class="nav-label">Add domain</span>
       </button>
 
       <div class="sidebar-divider"></div>
 
-      <button class="nav-item" data-nav="archive" type="button">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></span>
-        <span class="nav-label">Archive</span>
-        <span id="count-archive" class="nav-count">0</span>
-      </button>
-
-      <button class="nav-item" data-nav="trash" type="button">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span>
-        <span class="nav-label">Trash</span>
-        <span id="count-trash" class="nav-count">0</span>
+      <button id="sidebar-keys-btn" class="nav-item" type="button">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span>
+        <span class="nav-label">API Key Pool</span>
+        <span id="count-keys" class="nav-count">0</span>
       </button>
 
       <div class="sidebar-footer">
         <div class="stats-card">
-          <div class="stats-row"><span>SAVED NOTES</span><span id="stat-total">0</span></div>
-          <div class="stats-row"><span>CHECKED TASKS</span><span id="stat-tasks">0/0</span></div>
-          <div class="stats-row"><span>STORAGE</span><span>LOCAL</span></div>
+          <div class="stats-row"><span>COMPLETED</span><span id="stat-completed">0</span></div>
+          <div class="stats-row"><span>STREAK</span><span id="stat-streak">0d</span></div>
+          <div class="stats-row"><span>ACTIVE KEYS</span><span id="stat-keys">0</span></div>
+          <div class="stats-row"><span>MODEL</span><span id="stat-model">HELIUM</span></div>
         </div>
       </div>
     </aside>
 
-    <!-- MAIN -->
+    <!-- MAIN CONTENT -->
     <main class="main-content" id="main-content">
-      <!-- SEARCH / FILTER BAR -->
-      <section id="filter-bar" class="filter-bar hidden" aria-label="Search filters">
-        <div class="filter-row">
-          <span class="filter-heading">Type</span>
-          <button class="filter-chip" data-filter-type="lists" type="button">Checklists</button>
-          <button class="filter-chip" data-filter-type="images" type="button">Images</button>
-          <button class="filter-chip" data-filter-type="drawings" type="button">Drawings</button>
-          <button class="filter-chip" data-filter-type="reminders" type="button">Reminders</button>
-          <button id="clear-filters-btn" class="filter-chip" type="button" style="margin-left:auto;background:var(--pink);color:#111;">Reset filters</button>
-        </div>
-        <div class="filter-row" id="filter-colors-row">
-          <span class="filter-heading">Color</span>
-          <div id="filter-colors" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;"></div>
-        </div>
-        <div class="filter-row hidden" id="filter-labels-row">
-          <span class="filter-heading">Label</span>
-          <div id="filter-labels" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
+      <!-- DOMAIN & PREFERENCE CONTROL BAR -->
+      <section class="learn-controls" id="learn-controls" aria-label="Learning controls">
+        <div class="domain-strip" id="domain-strip" role="tablist" aria-label="Select tech domain"></div>
+
+        <div class="control-subrow">
+          <div class="segmented-group" role="group" aria-label="Task type">
+            <button class="seg-btn active" data-tasktype="mix" type="button">Mix</button>
+            <button class="seg-btn" data-tasktype="theoretical" type="button">Theoretical</button>
+            <button class="seg-btn" data-tasktype="practical" type="button">Practical</button>
+          </div>
+
+          <select id="difficulty-select" class="brutal-input compact-select" aria-label="Difficulty level">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate" selected>Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+
+          <button id="refresh-task-btn" class="brutal-btn brutal-btn-primary brutal-btn-pill" type="button">
+            <svg id="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span id="refresh-btn-label">Refresh Task</span>
+          </button>
         </div>
       </section>
 
-      <!-- TRASH BANNER -->
-      <div id="trash-banner" class="trash-banner hidden">
-        <span>Notes in Trash are kept until you delete them forever.</span>
-        <button id="empty-trash-btn" class="brutal-btn brutal-btn-pink" type="button">Empty Trash</button>
+      <!-- MODE BANNER (shown when no Gemini API key is configured) -->
+      <div id="starter-banner" class="starter-banner hidden">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span><strong>Starter Mode</strong> — Add 1 or more Gemini API keys to generate unlimited <strong>till-date grounded</strong> tasks with automatic key rotation.</span>
+        </div>
+        <button id="banner-keys-btn" class="brutal-btn brutal-btn-primary" type="button" style="padding:6px 12px;font-size:12px;">Add API Keys</button>
       </div>
 
-      <!-- NOTE COMPOSER -->
-      <section id="composer-section" class="composer-wrap" aria-label="Create a note">
-        <div id="composer-collapsed" class="composer-collapsed" role="button" tabindex="0">
-          <span class="composer-placeholder">Take a note... (Press C)</span>
-          <button id="quick-list-btn" class="icon-btn" type="button" title="New checklist" aria-label="New checklist">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </button>
-          <button id="quick-draw-btn" class="icon-btn" type="button" title="New drawing" aria-label="New drawing">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
-          </button>
-          <button id="quick-image-btn" class="icon-btn" type="button" title="New note with image" aria-label="New note with image">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          </button>
-        </div>
+      <!-- LEARN STAGE (HERO TASK CARD) -->
+      <section id="learn-stage" class="learn-stage" aria-live="polite"></section>
 
-        <div id="composer-expanded" class="composer-expanded note-color-white hidden">
-          <div class="window-chrome">
-            <span>NEW_NOTE.KEEP</span>
-            <span class="window-dots">
-              <span class="window-dot dot-min"></span>
-              <span class="window-dot dot-max"></span>
-              <span class="window-dot dot-close"></span>
-            </span>
-          </div>
-          <div id="composer-images" class="composer-images hidden" style="padding:12px 16px 0;"></div>
-          <div class="composer-body">
-            <div style="display:flex;align-items:flex-start;gap:8px;">
-              <input id="composer-title" class="note-input-title" type="text" placeholder="Title" autocomplete="off" />
-              <button id="composer-pin-btn" class="icon-btn" type="button" title="Pin note" aria-label="Pin note">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-              </button>
-            </div>
-            <textarea id="composer-body" class="note-input-body" placeholder="Take a note..." rows="3"></textarea>
-            <div id="composer-checklist" class="checklist-editor hidden"></div>
-            <div id="composer-chips" class="note-chips"></div>
-          </div>
-          <div class="composer-toolbar">
-            <div class="toolbar-icons">
-              <button id="composer-remind-btn" class="note-icon-btn" type="button" title="Remind me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
-              <button id="composer-color-btn" class="note-icon-btn" type="button" title="Background color"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="13.5" cy="6.5" r=".8"/><circle cx="17.5" cy="10.5" r=".8"/><circle cx="8.5" cy="7.5" r=".8"/><circle cx="6.5" cy="12.5" r=".8"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button>
-              <button id="composer-label-btn" class="note-icon-btn" type="button" title="Add label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></button>
-              <button id="composer-image-btn" class="note-icon-btn" type="button" title="Add image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button>
-              <button id="composer-draw-btn" class="note-icon-btn" type="button" title="Add drawing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></button>
-              <button id="composer-checklist-toggle" class="note-icon-btn" type="button" title="Toggle checklist mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>
-              <button id="composer-archive-btn" class="note-icon-btn" type="button" title="Save & archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></button>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button id="composer-cancel-btn" class="brutal-btn" type="button" style="padding:6px 12px;font-size:12px;">Discard</button>
-              <button id="composer-save-btn" class="brutal-btn brutal-btn-primary" type="button" style="padding:6px 14px;font-size:12px;">Save Note</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW HEADER (shown on Reminders / Labels / Archive / Trash) -->
+      <!-- LIST VIEW HEADER (History / Saved / Completed / Search) -->
       <div id="view-header" class="view-header hidden">
         <div class="view-title-wrap">
-          <h1 id="view-title" class="view-title">Notes</h1>
+          <h1 id="view-title" class="view-title">History</h1>
           <span id="view-count-badge" class="view-badge">0</span>
         </div>
       </div>
 
-      <!-- NOTES CONTAINER -->
-      <div id="notes-container">
-        <section id="pinned-section" class="notes-section hidden">
-          <div class="section-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-            PINNED
-          </div>
-          <div id="pinned-grid" class="notes-grid"></div>
-        </section>
-
-        <section id="others-section" class="notes-section">
-          <div id="others-label" class="section-label hidden">OTHERS</div>
-          <div id="others-grid" class="notes-grid"></div>
-        </section>
-      </div>
+      <!-- TASK LIST GRID (for History / Saved / Completed) -->
+      <section id="task-list-section" class="notes-section hidden">
+        <div id="task-list-grid" class="notes-grid"></div>
+      </section>
 
       <!-- EMPTY STATE -->
       <div id="empty-state" class="empty-state hidden">
-        <div class="window-chrome" style="background:var(--cyan);">
-          <span>STATUS.TXT</span>
-          <span class="window-dots"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot dot-close"></span></span>
+        <div class="window-chrome">
+          <span>STATUS.LOG</span>
+          <span class="window-dots"><span class="window-dot dot-min"></span><span class="window-dot dot-max"></span><span class="window-dot dot-close"></span></span>
         </div>
         <div class="empty-state-body">
-          <div class="empty-icon" id="empty-icon">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+          <div class="empty-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
-          <h3 id="empty-title">No notes here yet</h3>
-          <p id="empty-desc">Capture a thought, checklist, reminder, or doodle above.</p>
+          <h3 id="empty-title">No tasks here yet</h3>
+          <p id="empty-desc">Generate a fresh task from the Learn Now view to get started.</p>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- MOBILE COMPOSER BACKDROP -->
-  <div id="composer-backdrop" class="mobile-backdrop hidden" style="z-index:75;"></div>
-
-  <!-- MOBILE BOTTOM CAPTURE BAR -->
-  <nav id="mobile-bottom-bar" class="mobile-bottom-bar" aria-label="Quick capture">
+  <!-- MOBILE BOTTOM DOCK -->
+  <nav id="mobile-bottom-bar" class="mobile-bottom-bar" aria-label="Quick actions">
     <div class="mobile-bottom-actions">
-      <button id="mob-list-btn" class="icon-btn" type="button" title="New checklist" aria-label="New checklist">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <button id="mob-history-btn" class="icon-btn" type="button" title="History" aria-label="History">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
       </button>
-      <button id="mob-draw-btn" class="icon-btn" type="button" title="New drawing" aria-label="New drawing">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+      <button id="mob-saved-btn" class="icon-btn" type="button" title="Saved" aria-label="Saved">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       </button>
-      <button id="mob-image-btn" class="icon-btn" type="button" title="New image note" aria-label="New image note">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <button id="mob-keys-btn" class="icon-btn" type="button" title="API Keys" aria-label="API Keys">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
       </button>
     </div>
-    <button id="mob-note-btn" class="brutal-btn brutal-btn-primary brutal-btn-pill mobile-fab-btn" type="button" aria-label="Take a note">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      Take a note
+    <button id="mob-refresh-btn" class="brutal-btn brutal-btn-primary brutal-btn-pill mobile-fab-btn" type="button" aria-label="Refresh Task">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+      Refresh Task
     </button>
   </nav>
 
-  <!-- HIDDEN FILE INPUTS -->
-  <input id="image-file-input" type="file" accept="image/*" multiple class="hidden" />
-  <input id="import-json-input" type="file" accept="application/json" class="hidden" />
-
-  <!-- NOTE EDITOR MODAL -->
-  <div id="editor-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Edit note">
-    <div id="editor-window" class="modal-window note-color-white">
+  <!-- ROTATING GEMINI API KEYS MODAL -->
+  <div id="keys-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Gemini API Key Pool">
+    <div class="modal-window modal-window-lg" style="background:var(--surface);">
       <div class="window-chrome">
-        <span id="editor-chrome-title">EDIT_NOTE.KEEP</span>
-        <button id="editor-close-x" class="window-dots" type="button" title="Close" aria-label="Close editor">
-          <span class="window-dot dot-min"></span>
-          <span class="window-dot dot-max"></span>
-          <span class="window-dot dot-close"></span>
-        </button>
+        <span>GEMINI_KEY_POOL.CFG</span>
+        <button id="keys-close-x" class="window-dots" type="button" aria-label="Close"><span class="window-dot dot-min"></span><span class="window-dot dot-max"></span><span class="window-dot dot-close"></span></button>
       </div>
       <div class="modal-scroll-body">
-        <div id="editor-images" class="composer-images hidden"></div>
-        <div style="display:flex;align-items:flex-start;gap:8px;">
-          <input id="editor-title" class="note-input-title" type="text" placeholder="Title" style="font-size:21px;" />
-          <button id="editor-pin-btn" class="icon-btn" type="button" title="Pin note" aria-label="Pin note">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-          </button>
+        <p class="keys-intro">Add multiple Gemini API keys to rotate requests automatically and avoid <code>429</code> rate limits. Keys stay strictly in your browser's local storage and call Gemini directly over HTTPS.</p>
+
+        <div class="key-add-box">
+          <textarea id="new-keys-input" class="brutal-input" rows="2" placeholder="Paste one or more Gemini API keys (one per line)..."></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap;">
+            <button id="add-keys-btn" class="brutal-btn brutal-btn-primary" type="button">Add Key(s)</button>
+          </div>
         </div>
-        <textarea id="editor-body" class="note-input-body" placeholder="Note..." rows="5"></textarea>
-        <div id="editor-checklist" class="checklist-editor hidden"></div>
-        <div id="editor-chips" class="note-chips"></div>
+
+        <div class="key-settings-grid">
+          <label class="field-label">
+            <span>Rotation Strategy</span>
+            <select id="rotation-strategy" class="brutal-input">
+              <option value="round-robin">Round-Robin (spread quota evenly)</option>
+              <option value="failover">Failover (rotate on 429 / error)</option>
+            </select>
+          </label>
+          <label class="field-label">
+            <span>Gemini Model</span>
+            <select id="gemini-model-select" class="brutal-input">
+              <option value="gemini-helium">gemini-helium (Fast default)</option>
+              <option value="gemini-4-neon">gemini-4-neon (Frontier fast)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra-fast)</option>
+              <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (High-freq)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="grounding-toggle-row">
+          <input id="grounding-toggle" type="checkbox" class="checklist-checkbox" checked />
+          <span><strong>Live Google Search Grounding</strong> — fetch till-date updates, releases, and tech news with source citations</span>
+        </label>
+
+        <div class="section-label" style="margin-top:14px;">CONFIGURED KEYS (<span id="modal-key-count">0</span>)</div>
+        <div id="keys-list" class="keys-list"></div>
       </div>
-      <div id="editor-timestamps" class="note-timestamps"></div>
       <div class="modal-footer">
-        <div class="toolbar-icons" id="editor-toolbar-icons">
-          <button id="editor-remind-btn" class="note-icon-btn" type="button" title="Remind me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
-          <button id="editor-color-btn" class="note-icon-btn" type="button" title="Background color"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="13.5" cy="6.5" r=".8"/><circle cx="17.5" cy="10.5" r=".8"/><circle cx="8.5" cy="7.5" r=".8"/><circle cx="6.5" cy="12.5" r=".8"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button>
-          <button id="editor-label-btn" class="note-icon-btn" type="button" title="Add label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></button>
-          <button id="editor-image-btn" class="note-icon-btn" type="button" title="Add image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button>
-          <button id="editor-draw-btn" class="note-icon-btn" type="button" title="Add drawing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></button>
-          <button id="editor-checklist-toggle" class="note-icon-btn" type="button" title="Toggle checklist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>
-          <button id="editor-undo-btn" class="note-icon-btn" type="button" title="Undo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
-          <button id="editor-redo-btn" class="note-icon-btn" type="button" title="Redo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg></button>
-          <button id="editor-archive-btn" class="note-icon-btn" type="button" title="Archive / Unarchive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></button>
-          <button id="editor-more-btn" class="note-icon-btn" type="button" title="More options"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button id="editor-restore-btn" class="brutal-btn brutal-btn-lime hidden" type="button" style="padding:6px 12px;font-size:12px;">Restore</button>
-          <button id="editor-delete-forever-btn" class="brutal-btn brutal-btn-pink hidden" type="button" style="padding:6px 12px;font-size:12px;">Delete Forever</button>
-          <button id="editor-close-btn" class="brutal-btn brutal-btn-primary" type="button" style="padding:6px 16px;font-size:12px;">Done</button>
-        </div>
+        <button id="reset-cooldowns-btn" class="brutal-btn" type="button">Reset Cooldowns</button>
+        <button id="keys-done-btn" class="brutal-btn brutal-btn-primary" type="button">Done</button>
       </div>
     </div>
   </div>
 
-  <!-- LABEL MANAGER MODAL -->
-  <div id="labels-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Edit labels">
+  <!-- ADD CUSTOM DOMAIN MODAL -->
+  <div id="domain-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Add tech domain">
     <div class="modal-window modal-window-sm" style="background:var(--surface);">
-      <div class="window-chrome" style="background:var(--violet);">
-        <span>LABELS_MANAGER</span>
-        <button id="labels-close-x" class="window-dots" type="button" aria-label="Close"><span class="window-dot dot-min"></span><span class="window-dot dot-close"></span></button>
+      <div class="window-chrome">
+        <span>ADD_DOMAIN.CFG</span>
+        <button id="domain-close-x" class="window-dots" type="button" aria-label="Close"><span class="window-dot dot-close"></span></button>
       </div>
       <div class="modal-scroll-body">
-        <div style="display:flex;gap:8px;">
-          <input id="new-label-input" class="brutal-input" type="text" placeholder="Create new label..." maxlength="32" />
-          <button id="add-label-btn" class="brutal-btn brutal-btn-lime" type="button">Add</button>
-        </div>
-        <div id="label-manage-list" class="label-manage-list"></div>
+        <label class="field-label">
+          <span>Domain Name</span>
+          <input id="new-domain-input" class="brutal-input" type="text" placeholder="e.g. eBPF, WebAssembly, Quantum, GenAI Ops..." maxlength="40" />
+        </label>
       </div>
       <div class="modal-footer" style="justify-content:flex-end;">
-        <button id="labels-done-btn" class="brutal-btn brutal-btn-primary" type="button">Done</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- DRAWING PAD MODAL -->
-  <div id="draw-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Drawing pad">
-    <div class="modal-window modal-window-lg" style="background:var(--surface);">
-      <div class="window-chrome" style="background:var(--cyan);">
-        <span>SKETCH_PAD.PNG</span>
-        <button id="draw-close-x" class="window-dots" type="button" aria-label="Close"><span class="window-dot dot-min"></span><span class="window-dot dot-close"></span></button>
-      </div>
-      <div class="drawing-controls">
-        <div class="draw-colors" id="draw-colors"></div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <label style="font-family:var(--font-mono);font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;">
-            SIZE <input id="draw-size" type="range" min="2" max="22" value="5" style="width:76px;accent-color:#111;" />
-          </label>
-          <button id="draw-eraser-btn" class="brutal-btn" type="button" style="padding:5px 10px;font-size:12px;">Eraser</button>
-          <button id="draw-grid-btn" class="brutal-btn" type="button" style="padding:5px 10px;font-size:12px;">Grid</button>
-          <button id="draw-undo-btn" class="brutal-btn" type="button" style="padding:5px 10px;font-size:12px;">Undo</button>
-          <button id="draw-clear-btn" class="brutal-btn brutal-btn-pink" type="button" style="padding:5px 10px;font-size:12px;">Clear</button>
-        </div>
-      </div>
-      <div id="draw-canvas-wrap" class="draw-canvas-wrap show-grid">
-        <canvas id="draw-canvas"></canvas>
-      </div>
-      <div class="modal-footer">
-        <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-subtle);">Draw with mouse or touch</span>
-        <div style="display:flex;gap:8px;">
-          <button id="draw-cancel-btn" class="brutal-btn" type="button">Cancel</button>
-          <button id="draw-save-btn" class="brutal-btn brutal-btn-lime" type="button">Attach Drawing</button>
-        </div>
+        <button id="domain-cancel-btn" class="brutal-btn" type="button">Cancel</button>
+        <button id="domain-save-btn" class="brutal-btn brutal-btn-primary" type="button">Add Domain</button>
       </div>
     </div>
   </div>
@@ -389,7 +285,7 @@
   <!-- CONFIRM MODAL -->
   <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Confirm action">
     <div class="modal-window modal-window-sm" style="background:var(--surface);">
-      <div class="window-chrome" style="background:var(--pink);">
+      <div class="window-chrome">
         <span id="confirm-title">CONFIRM_ACTION</span>
         <button id="confirm-close-x" class="window-dots" type="button" aria-label="Close"><span class="window-dot dot-close"></span></button>
       </div>
@@ -402,6 +298,9 @@
       </div>
     </div>
   </div>
+
+  <!-- HIDDEN IMPORT INPUT -->
+  <input id="import-json-input" type="file" accept="application/json" class="hidden" />
 
   <!-- POPOVER MOUNT -->
   <div id="popover-mount"></div>
